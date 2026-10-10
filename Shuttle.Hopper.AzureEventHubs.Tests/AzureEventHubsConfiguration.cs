@@ -21,7 +21,13 @@ public class AzureEventHubsConfiguration
                 {
                     options.ConnectionString = "Endpoint=sb://localhost;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;";
                     options.BlobStorageConnectionString = "UseDevelopmentStorage=true";
-                    options.ProcessorClient = new() { PrefetchCount = 100 };
+                    // Short ownership expiry so that partitions left claimed by an aborted test run are reclaimed well within the fixture timeouts.
+                    options.ProcessorClient = new()
+                    {
+                        PrefetchCount = 100,
+                        LoadBalancingUpdateInterval = TimeSpan.FromSeconds(2),
+                        PartitionOwnershipExpirationInterval = TimeSpan.FromSeconds(10)
+                    };
                     options.ProcessEvents = true;
                     options.ConsumerGroup = "$Default";
                     options.BlobContainerName = "eh-shuttle-hopper";
