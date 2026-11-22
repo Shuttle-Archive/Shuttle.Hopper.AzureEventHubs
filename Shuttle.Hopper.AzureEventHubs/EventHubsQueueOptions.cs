@@ -8,7 +8,7 @@ namespace Shuttle.Hopper.AzureEventHubs;
 
 public class EventHubOptions
 {
-    public const string SectionName = "Shuttle:AzureEventHubs";
+    public const string SectionName = "Shuttle:Hopper:AzureEventHubs";
 
     public BlobClientOptions? BlobClient { get; set; }
     public string BlobContainerName { get; set; } = string.Empty;
