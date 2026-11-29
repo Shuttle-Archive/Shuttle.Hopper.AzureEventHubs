@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This repository has been archived. `Shuttle.Hopper.AzureEventHubs` has moved to the [Shuttle.Hopper](https://github.com/Shuttle/Shuttle.Hopper) mono-repo, where it is maintained in the [`Shuttle.Hopper.AzureEventHubs`](https://github.com/Shuttle/Shuttle.Hopper/tree/master/Shuttle.Hopper.AzureEventHubs) folder. Please open issues and pull requests there.
+
 # Shuttle.Hopper.AzureEventHubs
 
 Azure Event Hubs implementation for use with Shuttle.Hopper.
